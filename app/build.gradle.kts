@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
 }
 
 android {
@@ -52,4 +53,10 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation(platform(libs.firebase.bom))        // versiones compatibles
+    implementation(libs.firebase.auth)                 // usuarios
+    implementation(libs.firebase.firestore)            // base de datos
+    implementation(libs.coroutines.play.services)      // Firebase con corrutinas
+    implementation(libs.lifecycle.viewmodel.compose)   // ViewModel en Compose
+    implementation(libs.lifecycle.runtime.compose)     // estado según ciclo de vida
 }
